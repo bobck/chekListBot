@@ -60,7 +60,8 @@ const app = express();
       })
     );
 
-    app.listen(process.env.PORT, () => {
+    // Only nginx on the same host talks to this port, so keep it off the internet.
+    app.listen(process.env.PORT, '127.0.0.1', () => {
       console.log(`Cheklistbot listen at ${process.env.PORT}`);
     });
   }
